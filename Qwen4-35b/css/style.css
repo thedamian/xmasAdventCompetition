@@ -484,6 +484,10 @@ main {
 
 /* ---------------- Photo viewer ---------------- */
 
+.photo-overlay[hidden] {
+  display: none; /* always start closed — only a door click shows it */
+}
+
 .photo-overlay {
   position: fixed;
   inset: 0;

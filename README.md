@@ -2,6 +2,8 @@
 
 ## See the difference!
 
+See it live here: [https://thedamian.github.io/xmasAdventCompetition](https://thedamian.github.io/xmasAdventCompetition)
+
 Click on each to see what they've build:
 - [Astra 6.3 on VSCode](Astra6.3)
 - [Qwen4-35b-a3b-mlx on pi on a Mac Studio M1 Max w/ 64GB memory](Qwen4-35b)

@@ -1,0 +1,122 @@
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--cp-bg);
+  color: var(--cp-text);
+  font: 1rem/1.4 "Segoe UI", Aptos, Calibri, -apple-system, BlinkMacSystemFont, sans-serif;
+  text-align: center;
+}
+button { cursor: pointer; color: inherit; font: inherit; border: none; padding: 0; }
+button:focus-visible { outline: 3px solid var(--cp-warning); outline-offset: 4px; }
+main { position: relative; width: min(94%, 880px); margin: auto; padding: 60px 0 48px; }
+.date, .progress { display: flex; align-items: center; justify-content: center; gap: 16px; }
+.date { text-transform: uppercase; font-size: .78rem; letter-spacing: .25em; font-weight: 700; }
+.date::before, .date::after { content: "✦"; color: var(--cp-warning); font-size: 1.15rem; }
+h1 { margin: 4px 0; font-size: clamp(1.9rem, 6vw, 4.25rem); line-height: 1.1; letter-spacing: -.055em; color: var(--cp-accent); }
+p { margin: 8px 0; color: var(--cp-text-muted); }
+.progress { margin: 16px 0 28px; font-size: .85rem; font-weight: 600; gap: 12px; }
+progress { height: 10px; width: 104px; accent-color: var(--cp-accent); }
+#calendar {
+  --gap: clamp(8px, 1.4vw, 16px);
+  --columns: 7;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--gap);
+}
+.window {
+  position: relative;
+  width: calc((100% + var(--gap)) / var(--columns) - var(--gap));
+  aspect-ratio: 1 / 1.12;
+  perspective: 600px;
+  border-radius: 48% 48% 10px 10px / 40% 40% 10px 10px;
+  background: var(--cp-border) center / cover;
+  box-shadow: 0 4px 0 var(--cp-border), 0 6px 0 var(--cp-highlight);
+  transition: translate .25s;
+  container-type: inline-size;
+}
+.window:not(.locked):hover { translate: 0 -3px; }
+.door {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  background: var(--cp-accent);
+  color: var(--cp-accent-fg);
+  border: 3px solid var(--cp-surface);
+  transform-origin: left;
+  transition: transform 1.1s ease-in-out;
+  backface-visibility: hidden;
+}
+.window:nth-child(3n+2) .door { background: var(--cp-accent-hover); }
+.locked .door, .locked:nth-child(3n+2) .door { background: var(--cp-bg-elevated); color: var(--cp-accent); }
+.door::before {
+  content: ""; position: absolute; inset: 5%; border-radius: inherit;
+  border: 1px dashed currentColor; opacity: .55;
+}
+.door::after {
+  content: ""; position: absolute; top: 58%; right: 10%;
+  width: 6%; aspect-ratio: 1; border-radius: 50%; background: var(--cp-warning);
+}
+.door svg { width: 21cqw; height: 21cqw; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linejoin: round; stroke-linecap: round; }
+.door b { font-size: 37cqw; line-height: 1.2; letter-spacing: -.05em; }
+.door small { font-size: 12cqw; height: 16cqw; }
+.door small svg { width: 14cqw; height: 14cqw; stroke-width: 2.4; }
+.today { outline: 2px solid var(--cp-warning); outline-offset: 2px; }
+.opening { z-index: 1; }
+.opening .door, .opened .door { transform: rotateY(-110deg); }
+.opened .door { visibility: hidden; }
+.opened::after {
+  content: attr(data-day); position: absolute; bottom: 5%; left: 6%; background: var(--cp-bg);
+  color: var(--cp-accent); border-radius: 10px; padding: 0 8px; font-weight: bold;
+}
+.landscape, #snow, #lights, .flight, aside { position: fixed; pointer-events: none; }
+.landscape { left: 0; bottom: 0; width: 100%; height: 21vw; color: var(--cp-text-muted); }
+#lights { inset: 0 0 auto; display: flex; }
+#lights svg { flex: 1; min-width: 0; height: auto; }
+#snow { inset: 0; overflow: hidden; }
+#snow i { position: absolute; top: -20px; color: var(--cp-border-strong); opacity: .45; animation: fall linear infinite; }
+@keyframes fall { to { transform: translate(40px, 105vh) rotate(180deg); } }
+.flight { top: 10%; left: -200px; font-size: 24px; z-index: 2; animation: fly 32s linear infinite; white-space: nowrap; }
+.flight span { letter-spacing: -10px; margin-right: 8px; }
+@keyframes fly {
+  0% { transform: translate(0, 12vh) scaleX(-1); }
+  18% { transform: translate(calc(50vw + 100px), -5vh) scaleX(-1); }
+  36%, 100% { transform: translate(calc(100vw + 220px), 6vh) scaleX(-1); }
+}
+aside {
+  z-index: 3; bottom: 0; left: 50%; translate: -50% 110%; transition: translate 1s ease-in-out;
+  display: flex; align-items: center; white-space: nowrap;
+}
+aside.show { translate: -50% 0; }
+aside span { font-size: 76px; }
+aside strong { background: var(--cp-surface); color: var(--cp-accent); padding: 12px; border-radius: 16px; box-shadow: var(--cp-shadow); }
+#error { color: var(--cp-accent); }
+body:has(dialog[open]) { overflow: hidden; }
+dialog { padding: 0; border: 0; width: 100%; height: 100%; max-width: none; max-height: none; background: none; overflow: hidden; }
+dialog::backdrop { background: none; }
+dialog[open] { display: grid; place-items: center; }
+dialog::before { content: ""; position: absolute; inset: 0; background: var(--cp-bg); opacity: 0; transition: opacity 1s; }
+dialog.visible::before { opacity: .97; }
+dialog img { position: relative; height: 100dvh; max-width: 100%; object-fit: contain; cursor: zoom-out; }
+dialog button { position: absolute; top: 12px; right: 12px; background: var(--cp-surface); border-radius: 50%; width: 44px; height: 44px; font-size: 28px; opacity: 0; }
+dialog.visible button { opacity: 1; }
+@media (max-width: 720px) {
+  #calendar { --columns: 5; }
+  #lights svg:nth-child(n+3) { display: none; }
+  .landscape { width: 160%; height: 34vw; }
+  main { padding-bottom: 72px; }
+}
+@media (max-width: 480px) {
+  #calendar { --columns: 4; --gap: 10px; }
+  p { font-size: .9rem; }
+  aside span { font-size: 52px; }
+  aside strong { font-size: .9rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #snow, .flight { display: none; }
+  *, dialog::before { transition: none !important; }
+}

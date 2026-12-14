@@ -1,0 +1,584 @@
+/* ==========================================================================
+   Snowfall Advent — Christmas Advent Calendar
+   A snowy night sky, 31 little windows, falling snow, flying Santa & a
+   very bossy reindeer.
+   ========================================================================== */
+
+:root {
+  --night-1: #08142e;
+  --night-2: #0e2247;
+  --night-3: #16305e;
+  --snow:   #f4f9ff;
+  --candy:  #e63946;
+  --pine:   #1e7a3c;
+  --gold:   #ffd166;
+  --wood:   #8a5a2b;
+  --wood-dark: #5f3c1a;
+  --glass-1: #0e2a52;
+  --glass-2: #17457e;
+  --font-fun: 'Mountains of Christmas', cursive;
+  --font-body: 'Nunito', sans-serif;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  min-height: 100vh;
+  font-family: var(--font-body);
+  color: var(--snow);
+  background:
+    radial-gradient(ellipse 120% 60% at 50% -10%, #1d3a6e 0%, transparent 60%),
+    linear-gradient(180deg, var(--night-1) 0%, var(--night-2) 45%, var(--night-3) 100%);
+  background-attachment: fixed;
+  overflow-x: hidden;
+}
+
+/* ---------------- Snow canvas & sky glow ---------------- */
+
+#snow {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 3;
+}
+
+.sky-glow {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background:
+    radial-gradient(circle 220px at 82% 12%, rgba(255, 244, 214, .18), transparent 70%),
+    radial-gradient(circle 320px at 12% 85%, rgba(120, 180, 255, .10), transparent 70%);
+}
+
+/* twinkling stars */
+.sky-glow::before,
+.sky-glow::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(1.5px 1.5px at 12% 22%, #fff 60%, transparent),
+    radial-gradient(1.5px 1.5px at 28% 8%,  #fff 60%, transparent),
+    radial-gradient(2px 2px     at 41% 31%, #cfe4ff 60%, transparent),
+    radial-gradient(1.5px 1.5px at 57% 14%, #fff 60%, transparent),
+    radial-gradient(2px 2px     at 69% 27%, #cfe4ff 60%, transparent),
+    radial-gradient(1.5px 1.5px at 83% 9%,  #fff 60%, transparent),
+    radial-gradient(1.5px 1.5px at 92% 33%, #fff 60%, transparent),
+    radial-gradient(2px 2px     at 7%  45%, #cfe4ff 60%, transparent),
+    radial-gradient(1.5px 1.5px at 34% 52%, #fff 60%, transparent),
+    radial-gradient(2px 2px     at 63% 47%, #fff 60%, transparent),
+    radial-gradient(1.5px 1.5px at 78% 55%, #cfe4ff 60%, transparent),
+    radial-gradient(1.5px 1.5px at 95% 48%, #fff 60%, transparent);
+  animation: twinkle 3.4s ease-in-out infinite alternate;
+}
+
+.sky-glow::after {
+  background-image:
+    radial-gradient(1.5px 1.5px at 18% 12%, #fff 60%, transparent),
+    radial-gradient(2px 2px     at 37% 24%, #cfe4ff 60%, transparent),
+    radial-gradient(1.5px 1.5px at 52% 6%,  #fff 60%, transparent),
+    radial-gradient(1.5px 1.5px at 71% 19%, #fff 60%, transparent),
+    radial-gradient(2px 2px     at 88% 14%, #cfe4ff 60%, transparent),
+    radial-gradient(1.5px 1.5px at 24% 38%, #fff 60%, transparent),
+    radial-gradient(2px 2px     at 46% 42%, #fff 60%, transparent),
+    radial-gradient(1.5px 1.5px at 86% 40%, #cfe4ff 60%, transparent);
+  animation-delay: 1.7s;
+}
+
+@keyframes twinkle {
+  from { opacity: .35; }
+  to   { opacity: 1; }
+}
+
+/* ---------------- String lights ---------------- */
+
+.garland {
+  position: relative;
+  z-index: 4;
+  display: flex;
+  justify-content: space-around;
+  align-items: flex-start;
+  padding: 0 6px;
+  height: 34px;
+  overflow: hidden;
+}
+
+.garland .wire {
+  position: absolute;
+  top: 6px;
+  left: 0;
+  right: 0;
+  height: 14px;
+  border-bottom: 2px solid #23324f;
+  border-radius: 0 0 50% 50% / 0 0 100% 100%;
+  transform: scaleY(.6);
+}
+
+.garland .bulb {
+  position: relative;
+  width: 10px;
+  height: 10px;
+  margin-top: 12px;
+  border-radius: 50% 50% 50% 50% / 40% 40% 60% 60%;
+  background: currentColor;
+  box-shadow: 0 0 8px 2px currentColor;
+  animation: flicker 1.6s ease-in-out infinite alternate;
+}
+
+.garland .bulb::before {
+  content: "";
+  position: absolute;
+  top: -5px;
+  left: 3px;
+  width: 4px;
+  height: 5px;
+  background: #3a4a68;
+  border-radius: 2px;
+}
+
+.garland .bulb:nth-child(3n)   { animation-delay: .5s; }
+.garland .bulb:nth-child(4n+1) { animation-delay: .9s; }
+.garland .bulb:nth-child(5n+2) { animation-delay: 1.3s; }
+
+@keyframes flicker {
+  from { opacity: .45; box-shadow: 0 0 3px 0 currentColor; }
+  to   { opacity: 1;   box-shadow: 0 0 10px 3px currentColor; }
+}
+
+/* ---------------- Header ---------------- */
+
+.site-header {
+  position: relative;
+  z-index: 4;
+  text-align: center;
+  padding: 34px 16px 10px;
+}
+
+.holly {
+  font-size: 30px;
+  letter-spacing: 8px;
+  filter: drop-shadow(0 2px 4px rgba(0,0,0,.4));
+}
+
+.site-header h1 {
+  font-family: var(--font-fun);
+  font-size: clamp(2.6rem, 8vw, 4.6rem);
+  font-weight: 700;
+  line-height: 1.05;
+  background: linear-gradient(180deg, #fff 20%, var(--gold) 55%, #ff9f43 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 3px 6px rgba(0,0,0,.45));
+  margin-top: 4px;
+}
+
+.tagline {
+  margin-top: 8px;
+  font-style: italic;
+  font-size: clamp(.95rem, 2.5vw, 1.1rem);
+  color: #cfe0ff;
+  text-shadow: 0 1px 3px rgba(0,0,0,.5);
+}
+
+.today-badge {
+  display: inline-block;
+  margin-top: 14px;
+  padding: 7px 18px;
+  border: 1.5px solid rgba(255, 209, 102, .55);
+  border-radius: 999px;
+  background: rgba(255, 209, 102, .12);
+  color: var(--gold);
+  font-weight: 800;
+  font-size: .92rem;
+  letter-spacing: .4px;
+  box-shadow: 0 0 18px rgba(255, 209, 102, .18);
+}
+
+/* ---------------- Calendar grid ---------------- */
+
+main {
+  position: relative;
+  z-index: 4;
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 26px 14px 40px;
+}
+
+.calendar {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(132px, 1fr));
+  gap: 18px;
+}
+
+/* ---------------- A little window (door) ---------------- */
+
+.door {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  border: none;
+  background: none;
+  cursor: pointer;
+  font-family: var(--font-body);
+  perspective: 600px;
+  transition: transform .35s ease;
+}
+
+.door:hover { transform: translateY(-4px) scale(1.03); }
+.door:focus-visible { outline: 3px solid var(--gold); outline-offset: 4px; border-radius: 14px; }
+
+/* wooden frame */
+.door .frame {
+  position: absolute;
+  inset: 0;
+  border-radius: 14px 14px 8px 8px;
+  background:
+    linear-gradient(135deg, var(--wood) 0%, var(--wood-dark) 55%, var(--wood) 100%);
+  box-shadow:
+    0 6px 16px rgba(0,0,0,.45),
+    inset 0 0 0 2px rgba(255,255,255,.12),
+    inset 0 0 12px rgba(0,0,0,.35);
+  padding: 9px;
+}
+
+/* glass pane */
+.door .glass {
+  position: absolute;
+  inset: 9px;
+  border-radius: 8px 8px 4px 4px;
+  overflow: hidden;
+  background:
+    radial-gradient(2px 2px at 22% 18%, rgba(255,255,255,.9) 45%, transparent 55%),
+    radial-gradient(1.5px 1.5px at 68% 32%, rgba(255,255,255,.8) 45%, transparent 55%),
+    radial-gradient(2px 2px at 44% 62%, rgba(255,255,255,.75) 45%, transparent 55%),
+    radial-gradient(1.5px 1.5px at 80% 74%, rgba(255,255,255,.8) 45%, transparent 55%),
+    radial-gradient(circle 26px at 76% 20%, rgba(255,244,214,.9) 30%, rgba(255,244,214,.25) 60%, transparent 75%),
+    linear-gradient(160deg, var(--glass-2) 0%, var(--glass-1) 70%);
+  box-shadow: inset 0 0 14px rgba(0,0,0,.5);
+  transform-origin: top center;
+  transition: transform .8s cubic-bezier(.34, 1.2, .4, 1), filter .8s ease;
+}
+
+/* window muntins (cross bars) */
+.door .muntin {
+  position: absolute;
+  background: linear-gradient(180deg, var(--wood), var(--wood-dark));
+  box-shadow: 0 1px 2px rgba(0,0,0,.5);
+}
+.door .muntin.h { left: 0; right: 0; top: 50%; height: 5px; transform: translateY(-50%); }
+.door .muntin.v { top: 0; bottom: 0; left: 50%; width: 5px; transform: translateX(-50%); }
+
+/* snow on the sill */
+.door .glass::after {
+  content: "";
+  position: absolute;
+  left: -4%;
+  right: -4%;
+  bottom: -2px;
+  height: 12px;
+  background:
+    radial-gradient(12px 8px at 20% 100%, var(--snow) 60%, transparent 62%),
+    radial-gradient(16px 9px at 50% 100%, var(--snow) 60%, transparent 62%),
+    radial-gradient(13px 8px at 80% 100%, var(--snow) 60%, transparent 62%),
+    linear-gradient(180deg, transparent 40%, var(--snow) 42%);
+  filter: blur(.4px);
+}
+
+/* warm glow when the window is open */
+.door.opening .glass {
+  transform: rotateX(-72deg);
+  filter: brightness(1.35);
+}
+
+/* ribbon day number */
+.door .ribbon {
+  position: absolute;
+  left: 50%;
+  bottom: 10px;
+  transform: translateX(-50%);
+  z-index: 2;
+  min-width: 42px;
+  padding: 4px 10px;
+  border-radius: 6px;
+  background: linear-gradient(180deg, var(--candy) 0%, #b3202d 100%);
+  color: #fff;
+  font-family: var(--font-fun);
+  font-weight: 700;
+  font-size: 1.25rem;
+  line-height: 1;
+  text-align: center;
+  box-shadow: 0 3px 8px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.35);
+  text-shadow: 0 1px 2px rgba(0,0,0,.4);
+}
+
+.door.opened .ribbon {
+  background: linear-gradient(180deg, var(--pine) 0%, #14532a 100%);
+}
+
+/* status label under the window */
+.door .status {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -22px;
+  text-align: center;
+  font-size: .72rem;
+  font-weight: 600;
+  letter-spacing: .3px;
+  color: #9fb8e8;
+  text-shadow: 0 1px 2px rgba(0,0,0,.6);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  padding: 0 4px;
+}
+
+.door.opened .status { color: #8fe3a8; }
+.door.locked .status { color: #7d8db3; }
+
+/* locked windows look frosted & dim */
+.door.locked .frame { filter: saturate(.55) brightness(.72); }
+.door.locked .glass { filter: blur(.6px) brightness(.8); }
+.door.locked::after {
+  content: "🔒";
+  position: absolute;
+  top: 6px;
+  right: 8px;
+  font-size: 15px;
+  filter: drop-shadow(0 1px 2px rgba(0,0,0,.6));
+}
+
+/* today's window pulses invitingly */
+.door.today .frame {
+  animation: todayPulse 2.2s ease-in-out infinite;
+}
+
+@keyframes todayPulse {
+  0%, 100% { box-shadow: 0 6px 16px rgba(0,0,0,.45), 0 0 0 0 rgba(255, 209, 102, .55); }
+  50%      { box-shadow: 0 6px 16px rgba(0,0,0,.45), 0 0 0 9px rgba(255, 209, 102, 0); }
+}
+
+/* ---------------- Flying Santa (kept small) ---------------- */
+
+.santa-flight {
+  position: fixed;
+  top: 9vh;
+  left: 0;
+  z-index: 60;
+  pointer-events: none;
+  font-size: 26px;
+  line-height: 1;
+  white-space: nowrap;
+  opacity: 0;
+  filter: drop-shadow(0 2px 5px rgba(0,0,0,.5));
+}
+
+.santa-flight .trail { font-size: 14px; opacity: .8; }
+
+.santa-flight.flying-right {
+  opacity: 1;
+  animation: flyRight 13s linear forwards;
+}
+
+.santa-flight.flying-left {
+  opacity: 1;
+  animation: flyLeft 13s linear forwards;
+}
+
+@keyframes flyRight {
+  0%   { transform: translateX(-25vw) translateY(0) rotate(2deg); }
+  25%  { transform: translateX(20vw)  translateY(-14px) rotate(-2deg); }
+  50%  { transform: translateX(48vw)  translateY(6px)  rotate(1deg); }
+  75%  { transform: translateX(76vw)  translateY(-10px) rotate(-1deg); }
+  100% { transform: translateX(125vw) translateY(0) rotate(2deg); }
+}
+
+@keyframes flyLeft {
+  0%   { transform: translateX(25vw)  scaleX(-1) translateY(0) rotate(-2deg); }
+  25%  { transform: translateX(-4vw)  scaleX(-1) translateY(-12px) rotate(2deg); }
+  50%  { transform: translateX(-36vw) scaleX(-1) translateY(8px) rotate(-1deg); }
+  75%  { transform: translateX(-70vw) scaleX(-1) translateY(-8px) rotate(1deg); }
+  100% { transform: translateX(-125vw) scaleX(-1) translateY(0) rotate(-2deg); }
+}
+
+/* ---------------- "No no no" reindeer ---------------- */
+
+.no-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 1s ease;
+}
+
+.no-overlay.show { opacity: 1; }
+
+.no-reindeer {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translate(-50%, 130%);
+  transition: transform 1.1s cubic-bezier(.3, 1.1, .4, 1);
+  text-align: center;
+}
+
+.no-overlay.show .no-reindeer { transform: translate(-50%, 0); }
+
+.no-overlay.show .reindeer-face {
+  font-size: 84px;
+  line-height: 1;
+  display: inline-block;
+  filter: drop-shadow(0 -4px 10px rgba(0,0,0,.5));
+  animation: headShake .45s ease-in-out 4;
+  transform-origin: bottom center;
+}
+
+@keyframes headShake {
+  0%, 100% { transform: rotate(0deg); }
+  25%      { transform: rotate(-9deg); }
+  75%      { transform: rotate(9deg); }
+}
+
+.speech-bubble {
+  position: relative;
+  margin: 0 auto 6px;
+  padding: 8px 16px;
+  background: #fff;
+  color: var(--candy);
+  font-family: var(--font-fun);
+  font-weight: 700;
+  font-size: 1.35rem;
+  border-radius: 14px;
+  box-shadow: 0 4px 14px rgba(0,0,0,.45);
+  white-space: nowrap;
+}
+
+.speech-bubble::after {
+  content: "";
+  position: absolute;
+  bottom: -7px;
+  left: 50%;
+  transform: translateX(-50%);
+  border: 8px solid transparent;
+  border-top-color: #fff;
+  border-bottom: none;
+}
+
+.speech-bubble small {
+  display: block;
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: .68rem;
+  color: #5a6a8c;
+  margin-top: 2px;
+}
+
+/* ---------------- Photo viewer ---------------- */
+
+.photo-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(4, 10, 26, .88);
+  backdrop-filter: blur(6px);
+  cursor: pointer;
+  animation: fadeIn .5s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+.photo-overlay.closing { animation: fadeOut .8s ease forwards; }
+
+@keyframes fadeOut {
+  to { opacity: 0; }
+}
+
+.photo-img {
+  display: block;
+  max-width: 92vw;
+  max-height: 92vh;
+  border-radius: 10px;
+  border: 6px solid rgba(255, 255, 255, .92);
+  box-shadow: 0 12px 50px rgba(0,0,0,.7), 0 0 40px rgba(255, 209, 102, .25);
+  will-change: transform, opacity;
+}
+
+.photo-hint {
+  position: absolute;
+  bottom: 14px;
+  left: 0;
+  right: 0;
+  text-align: center;
+  font-size: .78rem;
+  font-style: italic;
+  color: #9fb8e8;
+  letter-spacing: .4px;
+  pointer-events: none;
+}
+
+/* ---------------- Footer ---------------- */
+
+.site-footer {
+  position: relative;
+  z-index: 4;
+  text-align: center;
+  padding: 10px 16px 44px;
+}
+
+.footer-note {
+  color: #9fb8e8;
+  font-size: .9rem;
+  margin-bottom: 10px;
+}
+
+.reset-btn {
+  padding: 8px 20px;
+  border: 1.5px solid rgba(230, 57, 70, .6);
+  border-radius: 999px;
+  background: rgba(230, 57, 70, .12);
+  color: #ff8f98;
+  font-family: var(--font-body);
+  font-weight: 800;
+  font-size: .85rem;
+  cursor: pointer;
+  transition: all .25s ease;
+}
+
+.reset-btn:hover {
+  background: rgba(230, 57, 70, .3);
+  color: #fff;
+  box-shadow: 0 0 16px rgba(230, 57, 70, .35);
+}
+
+/* ---------------- Responsive tweaks ---------------- */
+
+@media (max-width: 560px) {
+  .calendar {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+  }
+  .door .status { font-size: .62rem; bottom: -19px; }
+  .door .ribbon { font-size: 1.05rem; min-width: 34px; padding: 3px 8px; }
+  .santa-flight { font-size: 20px; top: 6vh; }
+  .no-overlay .reindeer-face { font-size: 64px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .door, .garland .bulb, .door.today .frame { animation: none; transition: none; }
+  .santa-flight { display: none; }
+}

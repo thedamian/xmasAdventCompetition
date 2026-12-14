@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Christmas Memories • December 2026</title>
+<script>
+  (() => {
+    const param = new URLSearchParams(window.location.search).get("scoutTheme");
+    const theme =
+      param || (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+    document.documentElement.setAttribute("data-theme", theme);
+  })();
+</script>
+<style>
+:root {
+  color-scheme: light;
+  --cp-bg: #f7f4ef;
+  --cp-bg-elevated: #fcfbf8;
+  --cp-surface: #ffffff;
+  --cp-surface-soft: #f5f5f5;
+  --cp-border: #dedede;
+  --cp-border-strong: #919191;
+  --cp-text: #242424;
+  --cp-text-muted: #5c5c5c;
+  --cp-text-soft: #6f6f6f;
+  --cp-accent: #b11f4b;
+  --cp-accent-hover: #9a1a41;
+  --cp-accent-soft: rgba(177, 31, 75, 0.08);
+  --cp-accent-fg: #ffffff;
+  --cp-success: #16a34a;
+  --cp-danger: #dc2626;
+  --cp-warning: #f59e0b;
+  --cp-link: #0078d4;
+  --cp-shadow: 0 18px 48px rgba(0, 0, 0, 0.12);
+  --cp-overlay: rgba(255, 255, 255, 0.8);
+  --cp-panel: rgba(255, 255, 255, 0.86);
+  --cp-panel-strong: rgba(255, 255, 255, 0.96);
+  --cp-sheen: rgba(255, 255, 255, 0.55);
+  --cp-highlight: rgba(177, 31, 75, 0.12);
+}
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --cp-bg: #3d3b3a;
+  --cp-bg-elevated: #343231;
+  --cp-surface: #292929;
+  --cp-surface-soft: #2e2e2e;
+  --cp-border: #474747;
+  --cp-border-strong: #5f5f5f;
+  --cp-text: #dedede;
+  --cp-text-muted: #919191;
+  --cp-text-soft: #b0b0b0;
+  --cp-accent: #fd8ea1;
+  --cp-accent-hover: #fb7b91;
+  --cp-accent-soft: rgba(253, 142, 161, 0.14);
+  --cp-accent-fg: #1a1a1a;
+  --cp-success: #4ade80;
+  --cp-danger: #f87171;
+  --cp-warning: #fbbf24;
+  --cp-link: #4da6ff;
+  --cp-shadow: 0 18px 48px rgba(0, 0, 0, 0.32);
+  --cp-overlay: rgba(41, 41, 41, 0.88);
+  --cp-panel: rgba(41, 41, 41, 0.72);
+  --cp-panel-strong: rgba(41, 41, 41, 0.96);
+  --cp-sheen: rgba(255, 255, 255, 0.04);
+  --cp-highlight: rgba(253, 142, 161, 0.12);
+}
+</style>
+<link rel="stylesheet" href="winter.css">
+<script defer src="calendar.js"></script>
+</head>
+<body>
+<svg width="0" height="0" aria-hidden="true" style="position:absolute">
+ <defs>
+  <path id="star" d="M12 1 15 8 23 9 17 15 19 23 12 19 5 23 7 15 1 9 9 8Z"/>
+  <path id="tree" d="M12 1 5 10H9L3 16H7L1 22H23L17 16H21L15 10H19Z"/>
+  <path id="flake" d="M12 1V23M2 6L22 18M2 18L22 6M9 3L12 6 15 3M9 21L12 18 15 21M2 10L6 9 5 5M19 19L18 15 22 14M2 14L6 15 5 19M19 5L18 9 22 10"/>
+  <path id="gift" d="M2 8H22V13H2ZM4 13V22H20V13M12 22V8C-2 8 7 -5 12 8 17 -5 26 8 12 8Z"/>
+  <path id="lock" d="M5 10H19V21H5ZM8 10V7A4 4 0 0 1 16 7V10M12 15V17"/>
+  <g id="fir">
+   <path fill="var(--cp-text-muted)" d="M-4 0V-35H4V0Z"/>
+   <path fill="currentColor" d="M0-130 -25-79 -15-82 -36-42 -23-45 -46-8Q0 3 46-8L23-45 36-42 15-82 25-79Z"/>
+   <path fill="var(--cp-surface)" d="M0-130 -23-84 -6-92 0-87 9-94 22-86ZM-14-79 -34-44 -12-54 0-49 15-57 33-45 15-79 20-64 0-60 -18-63ZM-22-42 -45-9 -17-18 0-12 23-21 44-9 22-42 28-28 3-24 -28-28Z"/>
+  </g>
+  <g id="cabin">
+   <path fill="var(--cp-accent-hover)" d="M-42 0V-59L0-99 42-59V0ZM21-78V-106H35V-71Z"/>
+   <path fill="var(--cp-text)" d="M-12 0V-38Q0-52 12-38V0Z"/>
+   <path stroke="var(--cp-surface)" stroke-width="12" stroke-linecap="round" fill="none" d="M-53-54 0-105 53-54M20-106H36"/>
+   <path fill="var(--cp-warning)" d="M-35-42H-20V-22H-35ZM20-42H35V-22H20Z"/>
+   <circle cy="-64" r="10" fill="var(--cp-warning)"/>
+   <path stroke="var(--cp-accent-hover)" stroke-width="2" d="M0-75V-53M-11-64H11M-28-43V-21M28-43V-21M-36-32H36"/>
+   <path stroke="var(--cp-sheen)" stroke-linecap="round" stroke-width="9" fill="none" d="M28-122C20-141 60-139 39-165"/>
+  </g>
+  <g id="village">
+   <use href="#fir" transform="translate(80 200) scale(1.35)"/>
+   <use href="#fir" transform="translate(218 197) scale(.87)"/>
+   <use href="#cabin" transform="translate(147 216)"/>
+   <use href="#fir" transform="translate(15 228) scale(1.6)"/>
+   <use href="#fir" transform="translate(65 241) scale(.76)"/>
+   <path fill="var(--cp-surface)" d="M0 220Q136 186 320 260H0Z"/>
+  </g>
+ </defs>
+</svg>
+<div id="snow" aria-hidden="true"></div>
+<svg class="landscape" viewBox="0 0 1440 300" preserveAspectRatio="none" aria-hidden="true">
+ <path fill="var(--cp-sheen)" d="M0 112Q350 300 740 195T1440 106V300H0Z"/>
+ <path fill="var(--cp-bg-elevated)" d="M0 180Q450 130 800 243T1440 150V300H0Z"/>
+ <use href="#village" y="40"/>
+ <use href="#village" transform="translate(1440 40) scale(-1 1)"/>
+</svg>
+<div id="lights" aria-hidden="true"></div>
+<div class="flight" aria-hidden="true">🦌 🦌 〰 <span>🛷🎅</span></div>
+<main>
+ <header>
+  <div class="date">December 2026</div>
+  <h1>Christmas Memories</h1>
+  <p>Open a window each day to reveal a photo.</p>
+  <div class="progress"><span id="count" aria-live="polite"></span><progress max="31" value="0" aria-label="Windows opened"></progress></div>
+ </header>
+ <section id="calendar" aria-label="December photo advent calendar"></section>
+ <p id="error" role="alert"></p>
+</main>
+<aside role="status"><span aria-hidden="true">🦌</span><strong></strong></aside>
+<dialog aria-label="December photo">
+ <img alt="">
+ <button aria-label="Close photo">×</button>
+</dialog>
+</body>
+</html>

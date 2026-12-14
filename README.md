@@ -1,5 +1,11 @@
 # Astra 6.3 vs qwen4-35b
 
+## See the difference!
+
+Click on each to see what they've build:
+- [Astra 6.3 on VSCode](Astra6.3)
+- [Qwen4-35b-a3b-mlx on pi on a Mac Studio M1 Max w/ 64GB memory](Qwen4-35b)
+
 ## Intro
 First let me explain that I wasn't truly trying to put this through all it's paces. I was sittign watching TV with the family and the Advent with your xmas photos came to mind. And I thought of having AI build it after I chose 31 of my favorite photos. And so I start and then though... WAIT A MINUTE. I have to try Qwen4-35b for work ....AND also...how's this Astra 6.3 looking these days.
 
